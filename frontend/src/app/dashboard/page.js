@@ -50,6 +50,9 @@ export default function DashboardPage() {
               {ws.name} <span className="text-sm text-gray-500">({ws.role})</span>
             </span>
                         <div className="flex gap-4">
+                            <Link href={`/workspaces/${ws.workspaceId}/projects`} className="underline">
+                                Projects
+                            </Link>
                             <Link href={`/workspaces/${ws.workspaceId}/billing`} className="underline">
                                 Plan
                             </Link>
