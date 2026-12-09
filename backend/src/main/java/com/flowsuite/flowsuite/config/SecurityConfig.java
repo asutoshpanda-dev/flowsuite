@@ -22,8 +22,15 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        // "/error" lets Spring show real error messages instead of 401/403
-                        .requestMatchers("/api/auth/**", "/error").permitAll()
+                        // "/error" lets Spring show real error messages instead of 401/403.
+                        // The last three entries are the API docs and Swagger UI pages (Step 9).
+                        .requestMatchers(
+                                "/api/auth/**",
+                                "/error",
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
+                        ).permitAll()
                         .anyRequest().authenticated()
                 )
                 .exceptionHandling(ex -> ex
